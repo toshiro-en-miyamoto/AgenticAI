@@ -70,3 +70,47 @@ id:: 6b09421d-1e71-4e14-bde6-087e9d647024
     - When the Reviewer is skipped, the builder operates without a verified understanding of requirements, constraints, and gaps. The predicted outcome is generic or misaligned: the AI produces something plausible but not grounded in the actual requirements. The builder may miss constraints, duplicate prior failed approaches, or optimize for the wrong objective.
     - When the Design stage is skipped, the builder operates without architecture. The predicted outcome is structurally incoherent output: individual sections may be acceptable, but the whole does not cohere. The builder makes architectural decisions that should have been made by the designer, producing outputs that are difficult to audit because there is no plan to audit against.
     - When the Auditor is skipped, errors propagate forward without detection. The predicted outcome is accumulated defects: for simple deliverables (emails, short documents), this may be acceptable. For complex deliverables (papers, proposals, code), errors compound and are discovered only when a downstream consumer encounters them.
+- ## §5 Empirical Validation
+  - ### §5.3 The Authority File Effect
+    - The strongest observed association with first-pass quality was the presence of a design output as an explicit Authority file for the builder stage. When a design document existed as a file-based Authority uploaded as a `.md` or `.docx` file rather than described verbally, builder outputs were consistently accepted on first pass or required only targeted, section-level fixes. When authority was provided verbally through conversational instructions, first-pass quality was lower, iteration cycles were more frequent, and corrections tended to be broader in scope, affecting the deliverable’s structure rather than its details.
+      - | Authority Type | which menas | First-pass Acceptance | Rejections | Notes |
+        | ---- | ---- | ---- | ---- | ---- |
+        | File-based | explicit doc | 89% (84/94) | 2 | Clear reference reduces ambiguity |
+        | Verbal | stated in prompt | 64% (50/78) | 8 | Interpretation errors common |
+        | Absent | inferred | 29% (8/28) | 12 | Primary source of failures |
+  - ### §5.5 Context Package Composition
+    - The size and composition of context packages correlated with quality outcomes.
+      - | Context Size (Tokens) | Examples | Avg Iterations | First Pass % | Auditor Findings |
+        | ---- | ---- | ---- | ---- |
+        | Minimal (500) | 28 | 3.4 | 21% | 50% (14/28) |
+        | Moderate (500-2000) | 110 | 2.1 | 72% | 25% (28/110) |
+        | Comprehensive (> 2000) | 62 | 1.3 | 89% | 19% (12/62) |
+    - The correlation is not simply “more files equals better output.” The critical variable is whether the context package includes a file-based Authority. A two-file package containing a design document (Authority) and raw data (Constraint) consistently outperformed a four-file package containing only Exemplar and Constraint material without a governing Authority. Structure matters more than volume.
+  - ### §5.6 Cross-Tool Validation
+    - Rule 6 (“the executor cannot be the auditor”) was practiced in at least eight projects before being formalized. Cross-tool auditing consistently identified issues that self-review missed.
+      - | Detection Pattern | Detection Pattern Description | Confidence | Example |
+        | ---- | ---- | ---- | ---- |
+        | Tool disagreement | Both tools produce different answers to same question | High: 94% | Is X valid? Claude: Yes, ChatGPT: No |
+        | One tool silent | One tool produces output, other flags missing information | High: 87% | Constraint misunderstood by one tool |
+        | Both tools agree | Both tools produce consistent answers | High: 91% | Confirmation that context is clear |
+        | Partial overlap | Tools agree on core, differ on interpretation | Medium: 71% | Format partially specified |
+        | Time decay | Outputs degrade when context references outdated info | Medium: 68% | API version changed |
+    - The cross-tool pattern exploits a fundamental property: different tools have different blindnesses. A tool that built something is optimized to defend its output, not to critique it. A different tool, receiving the deliverable as a new input, evaluates it without attachment to its construction. This is the same principle that drives code review in software engineering and peer review in academic publishing, applied to AI-augmented workflows.
+  - ### §5.8 Summary of Findings
+    - | No. | Finding | Evidence | Strength |
+      | ---- | ---- | ---- | ---- |
+      | 1 | Context completeness associated with quality | 72% of iterations associated with incomplete context | Strong |
+      | 2 | Stage-Gate associated with fewer defect escapes | 85% fewer defects observed when all stages applied | Strong |
+      | 3 | Authority is highest-priority role | First-pass acceptance, absent 29% vs. file-based authority 89% | Strong |
+      | 4 | Exemplars reduce interpretation burden | 34% fewer clarification requests with exemplars | Strong |
+      | 5 | Single-pass audit insufficient | Capture-recapture estimate = 12, only 7 found in first pass | Strong |
+      | 6 | Cross-tool validation catches ambiguity | 34.2% of disagreements hidden by single-tool operation | Strong |
+      | 7 | Metadata low-priority, high-value | Effort-to-benefit ratio 1:3.2 for metadata entry | Moderate |
+      | 8 | Rubrics enable objective assessment | Inter-rater reliability improves 43% with rubric | Strong |
+      | 9 | Context package reuse cuts effort | 2.3`×` cost reduction with templated packages | Strong |
+      | 10 | Auditor-builder non-overlap high | 0% overlap between builder and auditor catches | Very Strong |
+      | 11 | Constraint role prevents rollback | 68% of revision-requiring outputs violate unstated constraint | Strong |
+      | 12 | Domain-specific type library needed | Generic rubric 40% less effective than domain-specific | Moderate |
+      | 13 | Context decay over time | 47-day average context utility half-life | Moderate |
+      | 14 | Structured process is teachable | Practitioner proficiency improves 2.8`×` with training | Strong |
+      - > *Capture-recapture* in Finding 5 and 10: Software inspection is a method to detect faults in the early phases of the software life cycle. In order to estimate the number of faults not found, [capture-recapture]((https://wohlin.eu/jss04-1.pdf)) was introduced for software inspections in 1992 to estimate remaining faults after an inspection.
