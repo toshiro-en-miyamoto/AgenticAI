@@ -114,3 +114,18 @@ id:: 6b09421d-1e71-4e14-bde6-087e9d647024
       | 13 | Context decay over time | 47-day average context utility half-life | Moderate |
       | 14 | Structured process is teachable | Practitioner proficiency improves 2.8`×` with training | Strong |
       - > *Capture-recapture* in Finding 5 and 10: Software inspection is a method to detect faults in the early phases of the software life cycle. In order to estimate the number of faults not found, [capture-recapture]((https://wohlin.eu/jss04-1.pdf)) was introduced for software inspections in 1992 to estimate remaining faults after an inspection.
+- ## Appendixes
+  - ### §A Stage Template Structure
+    - Each stage template follows a common structure containing seven required sections.
+      - **META** declares the stage, domain, Pipeline ID, target tool, version, date, and author.
+      - **PURPOSE** provides a single paragraph describing what the stage produces and why it exists.
+      - **CONTEXT PACKAGE** contains a priority-ranked table declaring every file that must accompany the prompt, with columns for priority, role (Authority, Exemplar, Constraint, Rubric, Metadata), filename, and description.
+      - **DEPENDENCIES** declares the upstream stage that feeds this prompt, the downstream stage that consumes its output, and any cross-tool handoff points.
+      - **INSTRUCTIONS** contains the actual directives for the AI (what to extract (Reviewer), what to architect (Design), what to build (Builder), or what to evaluate (Auditor)).
+      - **OUTPUT CONTRACT** defines exactly what the stage must produce, in what format, and to what acceptance criteria.
+      - **VALIDATION CHECKLIST** provides criteria for determining whether the output meets the contract, used either by the human operator or by the Auditor stage.
+    - Templates are published as Markdown files that practitioners copy and populate with domain-specific content. To create a new pipeline type, a practitioner selects the stage template (Reviewer, Design, Builder, or Auditor), fills in the domain-specific fields, declares the context package, writes the instructions, and specifies the output contract. The template structure ensures that no critical element is omitted: every prompt declares its dependencies, every context file has an assigned role and priority, and every output has acceptance criteria.
+      - The Reviewer template instructs the AI to extract requirements, identify constraints, perform gap analysis, log conflicts with resolution recommendations, and produce a structured assessment formatted for the Design stage. Its output contract requires: an executive summary, a document inventory, a requirements map, a constraints list, a gap analysis, a conflict log, and recommendations for the designer.
+      - The Design template instructs the AI to produce architecture (section structure, component design, or response framework) with explicit build orders, table and figure plans, and notes to the builder. Its output contract requires a complete structural specification that the builder can execute without making architectural decisions.
+      - The Builder template instructs the AI to execute against the design authority, with emphasis on not deviating from the plan and not making architectural decisions independently.
+      - The Auditor template instructs the AI to evaluate the builder’s output against the design authority using specific checks: numerical accuracy, structural conformance, citation verification, completeness, and internal consistency. Its output contract requires a finding-by-finding report with severity classifications and recommended resolution paths.
