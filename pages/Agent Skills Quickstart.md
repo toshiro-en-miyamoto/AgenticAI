@@ -41,5 +41,8 @@ id:: 6b165d50-94a5-4d70-8f88-0fe763416cff
     - The **body** — Instructions the agent follows when the skill activates. Here, the agent is instructed to generate a random number using a terminal command, substituting the number of sides from the user’s request.
 - ## Try It Out
   1. Open a new terminal window. Make sure that the working directory is your home directory `~`.
-  2. Open Bob Shell's chat session by: `~ % bob chat`.
-  3.
+  2. Open Bob Shell's interactive session by: `~ % bob chat`.
+    1. You might be asked to sign in on web browser.
+  3. In the interactive session, type `/skills` to confirm the `roll-dice` skill.
+  4. Ask "**Roll a d20**". The Bob Shell should activate the skill.
+    1. It may ask for permission to run a terminal command.
