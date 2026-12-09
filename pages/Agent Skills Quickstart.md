@@ -43,6 +43,68 @@ id:: 6b165d50-94a5-4d70-8f88-0fe763416cff
   1. Open a new terminal window. Make sure that the working directory is your home directory `~`.
   2. Open Bob Shell's interactive session by: `~ % bob chat`.
     1. You might be asked to sign in on web browser.
-  3. In the interactive session, type `/skills` to confirm the `roll-dice` skill.
+  3. In the interactive session, execute `/skills` to confirm the `roll-dice` skill.
   4. Ask "**Roll a d20**". The Bob Shell should activate the skill.
-    1. It may ask for permission to run a terminal command.
+  5. It may ask for permission to activate the `roll-dice` skill:
+    - ```
+      > roll a d20
+      
+       ───────────────────────────────────────────────
+       Use Skill roll-dice
+       ───────────────────────────────────────────────
+       → Approve Once
+         Approve skill tools for task
+         Reject
+      
+         ↑↓ (1/3)
+      
+       Wait for input after execution: No (Tab to toggle)
+       Press Enter to confirm
+      ─────────────────────
+      ```
+  6. It may ask for permission to run the `echo` command:
+    - ```
+      ❯ roll a d20
+      
+       Use Skill roll-dice (completed) 2m 15s
+      
+       ───────────────────────────────────────────────
+       Execute Command
+       ───────────────────────────────────────────────
+       Command:          echo $((RANDOM % 20 + 1))
+       Approve commands:
+       ┌────┐
+       │echo│
+       └────┘
+       → Approve Once
+         Always Allow Command for task
+         Reject
+      
+         ↑↓ (1/3)
+      
+       Wait for input after execution: No (Tab to toggle)
+       Press Enter to confirm
+      ───────────────────────────────────────────────
+      ```
+  7. After all
+    - ```
+      ❯ roll a d20
+      
+       Use Skill roll-dice (completed) 2m 15s
+      
+       Execute Command (completed, max 30s) 7m 54s
+       Command: echo $((RANDOM % 20 + 1))
+       11
+      
+      • 🎲 You rolled an 11 on the d20!
+      
+       Done · 10m 13s · 0.069 🅞
+       ───────────────────────────────────────────────
+        ❯   Build Anything, @ for context, / for commands, $ for skills
+       ───────────────────────────────────────────────
+       Agent Mode · 11.6k / 270.0k (4%) · 0.069 🅞
+      ```
+    - The user prompt `roll a d20` consumed 0.069 Bob coins.
+    - On completion of the prompt,
+      - the context window is filled with 11.6k tokens out of 270.0k, and
+      - the interactive session has consumed 0.069 Bob coins since the beginning.
